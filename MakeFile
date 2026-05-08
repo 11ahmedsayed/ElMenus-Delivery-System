@@ -1,0 +1,79 @@
+# ============================================================
+# File: Makefile
+# Description: Build configuration for ElMenus Delivery System
+# Author: Ahmed Sayed
+# ============================================================
+
+# Compiler and flags
+CXX      = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -I include/
+
+# Directories
+SRC_DIR  = src
+OBJ_DIR  = obj
+
+# Files
+SRCS     = main.cpp \
+           $(SRC_DIR)/FoodItem.cpp \
+           $(SRC_DIR)/User.cpp \
+           $(SRC_DIR)/Customer.cpp \
+           $(SRC_DIR)/DeliveryDriver.cpp \
+           $(SRC_DIR)/Order.cpp \
+           $(SRC_DIR)/FileManager.cpp
+
+OBJS     = $(patsubst %.cpp, $(OBJ_DIR)/%.o, $(notdir $(SRCS)))
+
+# Output binary
+TARGET   = elmenus
+
+# ────────────────────────────────────────────────────────────
+# Default target: build everything
+# ────────────────────────────────────────────────────────────
+all: dirs $(TARGET)
+
+# Link all object files into the final binary
+$(TARGET): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+	@echo "✅ Build successful → run with: ./$(TARGET)"
+
+# ────────────────────────────────────────────────────────────
+# Compile rules
+# ────────────────────────────────────────────────────────────
+
+# Compile main.cpp (lives in root, not src/)
+$(OBJ_DIR)/main.o: main.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Compile all src/*.cpp files
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# ────────────────────────────────────────────────────────────
+# Utility targets
+# ────────────────────────────────────────────────────────────
+
+# Create obj/ and data/ directories if they don't exist
+dirs:
+	@mkdir -p $(OBJ_DIR) data
+
+# Remove compiled files
+clean:
+	rm -rf $(OBJ_DIR) $(TARGET)
+	@echo "🧹 Cleaned build artifacts"
+
+# Remove compiled files AND generated data files
+cleanall: clean
+	rm -f data/completed_orders.txt data/driver_stats.txt data/orders.dat
+	@echo "🧹 Cleaned build artifacts and data files"
+
+# Rebuild from scratch
+rebuild: clean all
+
+# Run the program
+run: all
+	./$(TARGET)
+
+# ────────────────────────────────────────────────────────────
+# Phony targets (not real files)
+# ────────────────────────────────────────────────────────────
+.PHONY: all clean cleanall rebuild run dirs
