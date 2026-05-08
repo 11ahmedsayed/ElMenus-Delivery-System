@@ -14,12 +14,12 @@ OBJ_DIR  = obj
 
 # Files
 SRCS     = main.cpp \
-           $(SRC_DIR)/FoodItem.cpp \
-           $(SRC_DIR)/User.cpp \
-           $(SRC_DIR)/Customer.cpp \
-           $(SRC_DIR)/DeliveryDriver.cpp \
-           $(SRC_DIR)/Order.cpp \
-           $(SRC_DIR)/FileManager.cpp
+           $(SRC_DIR)/files/FoodItem.cpp \
+           $(SRC_DIR)/files/User.cpp \
+           $(SRC_DIR)/files/Customer.cpp \
+           $(SRC_DIR)/files/DeliveryDriver.cpp \
+           $(SRC_DIR)/files/Order.cpp \
+           $(SRC_DIR)/files/FileManager.cpp
 
 OBJS     = $(patsubst %.cpp, $(OBJ_DIR)/%.o, $(notdir $(SRCS)))
 
@@ -44,8 +44,8 @@ $(TARGET): $(OBJS)
 $(OBJ_DIR)/main.o: main.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Compile all src/*.cpp files
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+# Compile all src/files/*.cpp files
+$(OBJ_DIR)/%.o: $(SRC_DIR)/files/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # ────────────────────────────────────────────────────────────
